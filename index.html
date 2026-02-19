@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refinance Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="card">
+      <h1>Refinance Calculator</h1>
+      <p class="summary">Compare current loan costs vs a refinance option and estimate break-even timing.</p>
+
+      <div id="engineStatus" class="engine-status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading Python engine...</span>
+      </div>
+
+      <form id="calcForm" novalidate>
+        <div class="grid">
+          <label>Current Loan Balance ($)
+            <input id="current_loan_balance" type="number" min="0" step="0.01" value="280000" required />
+          </label>
+          <label>Current Rate (%)
+            <input id="current_rate" type="number" min="0" step="0.01" value="7.25" required />
+          </label>
+          <label>Current Monthly Payment ($)
+            <input id="current_monthly_payment" type="number" min="0" step="0.01" value="1910" />
+          </label>
+          <label>Remaining Term (months, optional)
+            <input id="remaining_term_months" type="number" min="0" value="300" />
+          </label>
+          <label>New Rate (%)
+            <input id="new_rate" type="number" min="0" step="0.01" value="5.85" required />
+          </label>
+          <label>New Term (years)
+            <input id="new_term_years" type="number" min="1" value="30" required />
+          </label>
+          <label>Closing Costs ($)
+            <input id="closing_costs" type="number" min="0" step="0.01" value="6200" required />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="calcButton" type="submit" disabled>Calculate</button>
+          <button id="copyButton" type="button" disabled>Copy Results</button>
+        </div>
+        <p id="errorBox" class="error" role="alert"></p>
+      </form>
+
+      <section id="results" class="results" hidden>
+        <p id="newPayment" class="metric"></p>
+        <p id="savings" class="metric"></p>
+        <p id="breakEven" class="metric"></p>
+        <p id="lifetime" class="metric"></p>
+        <p id="notes"></p>
+      </section>
+
+      <p class="disclaimer">Estimates only. Not financial advice.</p>
+    </section>
+  </main>
+</body>
+</html>
